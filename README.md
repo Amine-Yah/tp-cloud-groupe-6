@@ -15,6 +15,27 @@ L'application fonctionne sur le PC du data scientist. Mais elle **n'est pas prê
 
 ---
 
+## Groupe 6
+
+Koussay EL ADJEMI, Mohamed-Amine YAHYAOUI
+
+### Lancer toute la stack avec Docker (étape 1)
+
+```bash
+cp .env.example .env          # puis changer POSTGRES_PASSWORD
+docker compose up -d --build  # API + PostgreSQL
+docker compose ps             # les deux services doivent être "healthy"
+curl -X POST http://localhost:8000/predict \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Un film magnifique, je le recommande !"}'
+docker images tp-cloud-sentiment   # taille de l'image (< 800 Mo)
+docker compose down           # arrêter (ajouter -v pour effacer la base)
+```
+
+La page de test est sur http://localhost:8000.
+
+---
+
 ## Sommaire
 
 1. [Les 5 étapes du projet](#1-les-5-étapes-du-projet)
