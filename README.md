@@ -34,6 +34,20 @@ docker compose down           # arrêter (ajouter -v pour effacer la base)
 
 La page de test est sur http://localhost:8000.
 
+### Pipeline CI/CD (étape 2)
+
+Le fichier `.github/workflows/ci.yml` se lance à chaque push et à chaque pull request :
+
+1. lint avec `ruff check` et `ruff format --check` ;
+2. tests avec `pytest` ;
+3. build de l'image, puis un test rapide : démarrage, `/health/live`, une prédiction, utilisateur non-root.
+
+Sur `main` uniquement, l'image est publiée sur GitHub Container Registry, pour amd64 et arm64, avec deux tags : le SHA court du commit (`sha-xxxxxxx`) et une version (`1.0.N`, où `1.0` vient du fichier `VERSION` et `N` est le numéro du pipeline). La publication utilise le `GITHUB_TOKEN` du workflow, aucun jeton personnel.
+
+```bash
+docker pull ghcr.io/amine-yah/tp-cloud-groupe-6:sha-xxxxxxx
+```
+
 ---
 
 ## Sommaire
